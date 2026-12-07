@@ -17,3 +17,9 @@ android/app/src/main/java/uniffi/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Release signing secrets & local APK outputs
+*.jks
+*.keystore
+android/keystore.properties
+releases/
