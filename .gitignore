@@ -1,0 +1,19 @@
+# Rust build output
+rust-core/target/
+
+# Android / Gradle build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+
+# Generated native libraries & UniFFI Kotlin bindings (rebuild via scripts/build-rust-android.ps1)
+android/app/src/main/jniLibs/
+android/app/src/main/java/uniffi/
+
+# OS / Temp
+.DS_Store
+Thumbs.db
+*.tmp

@@ -1,0 +1,31 @@
+[package]
+name = "stargate_reader_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "stargate_reader_core"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi_bindgen.rs"
+
+[dependencies]
+uniffi = { version = "0.28", features = ["cli"] }
+pulldown-cmark = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+quick-xml = "0.37"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+lopdf = "0.34"
+base64 = "0.22"
+thiserror = "2"
+encoding_rs = "0.8"
+chardetng = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

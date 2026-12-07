@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="djvu.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  let doc = null;
+
+  window.loadDjvuBase64 = function (b64) {
+    try {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      doc = new DjVu.Document(bytes.buffer);
+      return doc.getPagesQuantity();
+    } catch (e) {
+      if (window.DjvuBridge) window.DjvuBridge.onError(String(e));
+      return -1;
+    }
+  };
+
+  window.renderDjvuPage = function (pageIndex, requestId) {
+    try {
+      if (!doc) throw new Error("DjVu document not loaded");
+      const page = doc.getPage(pageIndex + 1);
+      const imageData = page.getImageData();
+      const canvas = document.createElement("canvas");
+      canvas.width = imageData.width;
+      canvas.height = imageData.height;
+      const ctx = canvas.getContext("2d");
+      ctx.putImageData(imageData, 0, 0);
+      const dataUrl = canvas.toDataURL("image/png");
+      if (window.DjvuBridge) {
+        window.DjvuBridge.onPageRendered(requestId, pageIndex, dataUrl);
+      }
+    } catch (e) {
+      if (window.DjvuBridge) window.DjvuBridge.onError(String(e));
+    }
+  };
+})();
+</script>
+</body>
+</html>

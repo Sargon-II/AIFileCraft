@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0">
+  <description>
+    <title-info>
+      <author><first-name>Иван</first-name><last-name>Тестов</last-name></author>
+      <book-title>Путешествие к Звёздным Вратам</book-title>
+    </title-info>
+  </description>
+  <body>
+    <section>
+      <title><p>Глава 1. Пробуждение</p></title>
+      <p>Книга формата FB2 открыта полностью через <strong>Rust</strong>-парсер.</p>
+      <p>Поддерживается <emphasis>адаптивный размер шрифта</emphasis>, темы и поиск.</p>
+    </section>
+    <section>
+      <title><p>Глава 2. Переход</p></title>
+      <p>Вторая глава проверяет оглавление и навигацию по секциям.</p>
+    </section>
+  </body>
+</FictionBook>

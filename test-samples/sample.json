@@ -1,0 +1,11 @@
+{
+  "app": "StarGate Reader",
+  "version": "1.0.0",
+  "offline": true,
+  "formats": ["djvu", "mobi", "epub", "svg", "md", "json", "pdf", "fb2", "latex", "mermaid"],
+  "tablet": {
+    "twoPageSpread": true,
+    "splitEditor": true,
+    "columnMode": true
+  }
+}

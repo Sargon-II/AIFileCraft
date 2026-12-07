@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant User as Пользователь
+    participant App as Compose UI
+    participant Core as Rust Core
+    User->>App: Открыть файл
+    App->>Core: parse_document()
+    Core-->>App: ParsedDocument + TOC
+    App-->>User: Отрисовка

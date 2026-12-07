@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+  <rect x="10" y="10" width="340" height="200" rx="18" fill="#0f172a"/>
+  <circle cx="110" cy="110" r="60" fill="#2563eb" opacity="0.85"/>
+  <circle cx="170" cy="110" r="60" fill="#14b8a6" opacity="0.75"/>
+  <text x="180" y="195" text-anchor="middle" fill="#f8fafc" font-size="18" font-family="sans-serif">StarGate SVG Test</text>
+</svg>
